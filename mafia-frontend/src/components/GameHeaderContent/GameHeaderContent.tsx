@@ -34,14 +34,16 @@ export function GameHeaderContent({
     navigate({ to: '/' })
   }
 
+  const gameName = game?.name || t('common.mafia')
+  const hostName = game?.hostNickname || t('common.unknown')
   const isRtl = i18n.dir() === 'rtl'
 
   return (
-    <div className="grid grid-cols-3 items-center">
-      <div className="flex items-center gap-3">
+    <div className="-my-1 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 md:my-0 md:grid-cols-3">
+      <div className="flex min-w-0 items-center gap-1 md:gap-3">
         <button
           onClick={handleBackToLobby}
-          className="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200 text-gray-700 dark:text-gray-300"
+          className="flex shrink-0 items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200 text-gray-700 dark:text-gray-300"
           aria-label={t('lobby.backToLobby')}
         >
           <svg
@@ -63,11 +65,11 @@ export function GameHeaderContent({
         </button>
         {nickname && (
           <>
-            <div className="relative">
+            <div className="relative shrink-0">
               <img
                 src={getAvatarUrl(nickname, avatarSeed)}
                 alt={nickname}
-                className="w-10 h-10 rounded-full border-2 border-gray-300 dark:border-gray-600"
+                className="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-gray-300 dark:border-gray-600"
                 onError={(e) => {
                   const target = e.target as HTMLImageElement
                   target.style.display = 'none'
@@ -78,44 +80,65 @@ export function GameHeaderContent({
                 }}
               />
               <div
-                className={`avatar-fallback w-10 h-10 rounded-full border-2 border-gray-300 dark:border-gray-600 ${getAvatarColor(
+                className={`avatar-fallback w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-gray-300 dark:border-gray-600 ${getAvatarColor(
                   nickname
                 )} text-white items-center justify-center font-semibold text-sm hidden`}
               >
                 {getInitials(nickname)}
               </div>
             </div>
-            <Text variant="span" size="lg" weight="medium">
+            <Text
+              variant="span"
+              size="sm"
+              weight="medium"
+              className="truncate md:text-lg"
+              title={nickname}
+            >
               {nickname}
             </Text>
           </>
         )}
       </div>
-      <Text variant="h1" className="text-center">
-        {game?.name || t('common.mafia')}
+      <Text
+        variant="h1"
+        size="base"
+        className="col-span-2 row-start-1 truncate text-center md:col-span-1 md:col-start-2 md:text-2xl"
+        title={gameName}
+      >
+        {gameName}
       </Text>
-      <div className="flex items-center justify-end gap-2 md:gap-3">
+      <div className="flex min-w-0 items-center justify-end gap-1 md:gap-3">
         {isGameInProgress && game?.phaseEndTime ? (
           <>
-            <Text variant="span" size="base" weight="semibold" className="md:text-lg">
+            <Text
+              variant="span"
+              size="sm"
+              weight="semibold"
+              className="whitespace-nowrap md:text-lg"
+            >
               {getPhaseText()}
             </Text>
             <Timer phaseEndTime={game.phaseEndTime} />
           </>
         ) : game ? (
-          <div className="text-right">
-            <Text variant="p" size="sm" color="secondary" className="md:text-base">
-              {t('game.hostedBy')}{' '}
-              <Text variant="span" weight="semibold">
-                {game.hostNickname || t('common.unknown')}
+          <Text
+            variant="p"
+            size="sm"
+            color="secondary"
+            className="flex max-w-32 flex-wrap justify-end gap-x-1 text-end md:max-w-full md:text-base"
+          >
+            <span>{t('game.hostedBy')}</span>
+            <span className="flex min-w-0 gap-1">
+              <Text variant="span" weight="semibold" className="truncate" title={hostName}>
+                {hostName}
               </Text>
               {isHost && (
-                <Text variant="span" className="ml-2 text-blue-600 dark:text-blue-400">
+                <Text variant="span" className="shrink-0 text-blue-600 dark:text-blue-400">
                   {t('common.you')}
                 </Text>
               )}
-            </Text>
-          </div>
+            </span>
+          </Text>
         ) : null}
       </div>
     </div>

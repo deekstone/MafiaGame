@@ -80,3 +80,22 @@ export const NoNickname: Story = {
     isHost: false,
   },
 }
+
+export const NarrowHeader: Story = {
+  args: {
+    ...AsHost.args,
+    nickname: 'MidnightDetective',
+    game: {
+      ...mockGame,
+      name: 'A very long game name on a narrow phone',
+      hostNickname: 'MidnightDetective',
+    },
+  },
+  decorators: [
+    (Story) => (
+      <div className="max-w-72">
+        <Story />
+      </div>
+    ),
+  ],
+}
